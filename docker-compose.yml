@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  server:
+    build: ./backened
+    container_name: express-server
+    ports:
+      - "4000:4000"
+    networks:
+      - fullstack-net
+    restart: unless-stopped
+
+  client:
+    build: ./frontened
+    container_name: react-frontend
+    ports:
+      - "5173:3000"
+    restart: unless-stopped
+    depends_on:
+      - server
+    networks:
+      - fullstack-net
+
+networks:
+  fullstack-net:
+    driver: bridge
